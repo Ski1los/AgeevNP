@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ГрузовоЗофф — заказ грузоперевозок</title>
 <meta name="description" content="Портал ГрузовоЗофф: регистрация, заявки на грузоперевозку, отзывы, панель администратора.">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="header">
   <div class="header-inner">
     <button class="logo" data-nav="home" type="button" aria-label="ГрузовоЗофф — на главную">
-      <span class="logo-icon" aria-hidden="true">🚚</span>
+      <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
       <span class="logo-text">Грузово<span>Зофф</span></span>
     </button>
 
@@ -35,17 +37,22 @@
   <!-- ============ ГЛАВНАЯ ============ -->
   <section class="view active" id="view-home" aria-labelledby="homeTitle">
     <div class="hero card">
-      <p class="hero-badge">🚛 Заказ грузоперевозок онлайн</p>
-      <h1 id="homeTitle">Перевезём ваш груз<br>быстро и аккуратно</h1>
-      <p class="hero-sub">Оставьте заявку за 2 минуты — администратор проверит данные и свяжется с вами. Хрупкое, мебель, техника, животные и многое другое.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary btn-lg" data-nav="create">Создать заявку →</button>
-        <button type="button" class="btn btn-outline btn-lg" data-nav="my">Мои заявки</button>
+      <div class="hero-content">
+        <p class="hero-badge">🚛 Заказ грузоперевозок онлайн</p>
+        <h1 id="homeTitle">Перевезём ваш груз<br>быстро и аккуратно</h1>
+        <p class="hero-sub">Оставьте заявку за 2 минуты — администратор проверит данные и свяжется с вами. Хрупкое, мебель, техника, животные и многое другое.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-nav="create">Создать заявку →</button>
+          <button type="button" class="btn btn-outline btn-lg" data-nav="my">Мои заявки</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>7</strong><span>типов груза</span></div>
+          <div><strong>24/7</strong><span>приём заявок</span></div>
+          <div><strong>4</strong><span>статуса заявки</span></div>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div><strong>7</strong><span>типов груза</span></div>
-        <div><strong>24/7</strong><span>приём заявок</span></div>
-        <div><strong>4</strong><span>статуса заявки</span></div>
+      <div class="hero-img">
+        <img src="img/hero-truck.png" alt="Оранжевый грузовик ГрузовоЗофф в городе">
       </div>
     </div>
 
@@ -91,6 +98,9 @@
   <!-- ============ РЕГИСТРАЦИЯ ============ -->
   <section class="view" id="view-register" aria-labelledby="regTitle">
     <div class="card form-card">
+      <div class="auth-banner">
+        <img src="img/auth-courier.png" alt="Курьер ГрузовоЗофф передаёт посылку клиенту">
+      </div>
       <div class="form-head">
         <span class="form-icon">🛡️</span>
         <div>
@@ -143,6 +153,9 @@
   <!-- ============ АВТОРИЗАЦИЯ ============ -->
   <section class="view" id="view-login" aria-labelledby="loginTitle">
     <div class="card form-card">
+      <div class="auth-banner">
+        <img src="img/auth-courier.png" alt="Курьер ГрузовоЗофф передаёт посылку клиенту">
+      </div>
       <div class="form-head">
         <span class="form-icon">🔐</span>
         <div>
@@ -274,7 +287,7 @@
 
     <div id="myList" class="cards-list"></div>
     <div id="myEmpty" class="card empty" hidden>
-      <p class="empty-icon">📭</p>
+      <img src="img/empty-box.png" alt="" aria-hidden="true">
       <h3>Заявок пока нет</h3>
       <p>Создайте первую заявку — это займёт пару минут.</p>
       <button type="button" class="btn btn-primary" data-nav="create">Создать заявку</button>
@@ -315,7 +328,7 @@
 
     <div id="adminList" class="cards-list"></div>
     <div id="adminEmpty" class="card empty" hidden>
-      <p class="empty-icon">🔍</p>
+      <img src="img/empty-box.png" alt="" aria-hidden="true">
       <h3>Ничего не найдено</h3>
       <p>Попробуйте изменить фильтр или запрос поиска.</p>
     </div>
@@ -346,6 +359,6 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
