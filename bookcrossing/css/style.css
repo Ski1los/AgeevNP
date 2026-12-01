@@ -34,6 +34,11 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 button{font:inherit;cursor:pointer}
+a.btn{text-decoration:none}
+a.nav-btn{text-decoration:none;display:inline-flex;align-items:center}
+a.bnav{text-decoration:none}
+a.page-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+a.tab{text-decoration:none;display:inline-flex;align-items:center}
 input,select,textarea{font:inherit}
 code{background:#f5f5f4;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
 a{color:var(--accent-dark)}
@@ -128,7 +133,7 @@ a{color:var(--accent-dark)}
 .pw-checklist li.ok::before{content:"●";color:var(--done-ink)}
 .lock-box{background:var(--rej);color:var(--rej-ink);border:1px solid #fca5a5;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
 .form-switch{text-align:center;color:var(--muted);margin:14px 0 0}
-.link-btn{background:none;border:0;color:var(--accent-dark);font-weight:800;padding:0;min-height:var(--tap)}
+.link-btn{background:none;border:0;color:var(--accent-dark);font-weight:800;padding:0;text-decoration:none;display:inline-block;min-height:var(--tap);line-height:var(--tap)}
 .link-btn:hover{text-decoration:underline}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Авторизация — Буккроссинг</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Буккроссинг — на главную">
+      <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
+      <span class="logo-text">Буккроссинг</span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-btn">Главная</a>
+      <a href="cards.html" class="nav-btn">Карточки</a>
+      <a href="create.html" class="nav-btn">Новая карточка</a>
+      <a href="admin.html" class="nav-btn">Админка</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="card form-card">
+    <div class="auth-banner"><img src="img/auth-reading.png" alt="Читатели обмениваются книгами"></div>
+    <div class="form-head">
+      <span class="form-icon" aria-hidden="true">🔐</span>
+      <div>
+        <h1 id="loginTitle">Авторизация</h1>
+        <p>Логин и пароль зарегистрированного пользователя</p>
+      </div>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginLogin">Логин <span class="req">*</span></label>
+        <input id="loginLogin" name="login" type="text" placeholder="Ваш логин" autocomplete="username">
+        <p class="error" id="err-loginLogin" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="loginPassword">Пароль <span class="req">*</span></label>
+        <input id="loginPassword" name="password" type="password" placeholder="Ваш пароль" autocomplete="current-password">
+        <p class="error" id="err-loginPassword" role="alert"></p>
+      </div>
+
+      <div class="lock-box" id="lockBox" hidden>
+        🔒 Вход заблокирован: <b id="lockSeconds">30</b> с. Попыток входа: <b id="lockFails">0</b> из 3.
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">Войти</button>
+      <p class="form-switch">Нет аккаунта? <a class="link-btn" href="register.html">Зарегистрироваться</a></p>
+      <p class="hint center">Администратор входит здесь же: <code>admin</code> / <code>bookworm</code></p>
+    </form>
+  </div>
+</main>
+
+<nav class="bottom-nav" aria-label="Навигация">
+  <a href="index.html" class="bnav"><span>🏠</span>Главная</a>
+  <a href="cards.html" class="bnav"><span>📚</span>Карточки</a>
+  <a href="create.html" class="bnav"><span>➕</span>Новая</a>
+  <a href="admin.html" class="bnav"><span>⚙️</span>Админка</a>
+  <a href="login.html" class="bnav" id="bnavAuth"><span>👤</span>Вход</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sha256.js"></script>
+<script src="js/db.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

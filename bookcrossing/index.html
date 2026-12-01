@@ -4,385 +4,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Буккроссинг — обмен книгами</title>
-<meta name="description" content="Портал Буккроссинг: регистрация, личные карточки книг, вкладки «Активные», «Архив», «Совпадения», панель администратора.">
+<meta name="description" content="Портал Буккроссинг: обмен книгами между читателями.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/favicon.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
 
 <header class="header">
   <div class="header-inner">
-    <button class="logo" data-nav="home" type="button" aria-label="Буккроссинг — на главную">
+    <a class="logo" href="index.html" aria-label="Буккроссинг — на главную">
       <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
       <span class="logo-text">Буккроссинг</span>
-    </button>
-
+    </a>
     <nav class="topnav" aria-label="Основная навигация">
-      <button type="button" data-nav="home" class="nav-btn active">Главная</button>
-      <button type="button" data-nav="cards" class="nav-btn">Карточки</button>
-      <button type="button" data-nav="create" class="nav-btn">Новая карточка</button>
-      <button type="button" data-nav="admin" class="nav-btn">Админка</button>
+      <a href="index.html" class="nav-btn active">Главная</a>
+      <a href="cards.html" class="nav-btn">Карточки</a>
+      <a href="create.html" class="nav-btn">Новая карточка</a>
+      <a href="admin.html" class="nav-btn">Админка</a>
     </nav>
-
     <div class="header-user" id="headerUser"></div>
   </div>
 </header>
 
-<main class="main" id="app">
-
-  <!-- ============ ГЛАВНАЯ ============ -->
-  <section class="view active" id="view-home" aria-labelledby="homeTitle">
-    <div class="hero card">
-      <div class="hero-content">
-        <p class="hero-badge">📖 Обмен книгами онлайн</p>
-        <h1 id="homeTitle">Отдай книгу —<br>найди новую</h1>
-        <p class="hero-sub">Буккроссинг — портал обмена книгами. Создайте карточку «Готов поделиться» или «Хочу в свою библиотеку», а система сама найдёт совпадения с карточками других читателей.</p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary btn-lg" data-nav="cards">Смотреть карточки →</button>
-          <button type="button" class="btn btn-outline btn-lg" data-nav="register">Зарегистрироваться</button>
-        </div>
-        <div class="hero-stats">
-          <div><strong id="statCards">0</strong><span>карточек в системе</span></div>
-          <div><strong id="statUsers">0</strong><span>читателей</span></div>
-          <div><strong>4</strong><span>статуса карточки</span></div>
-        </div>
+<main class="main">
+  <div class="hero card">
+    <div class="hero-content">
+      <p class="hero-badge">📖 Обмен книгами онлайн</p>
+      <h1>Отдай книгу —<br>найди новую</h1>
+      <p class="hero-sub">Буккроссинг — портал обмена книгами. Создайте карточку «Готов поделиться» или «Хочу в свою библиотеку», а система сама найдёт совпадения с карточками других читателей.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="cards.html">Смотреть карточки →</a>
+        <a class="btn btn-outline btn-lg" href="register.html">Зарегистрироваться</a>
       </div>
-      <div class="hero-img">
-        <img src="img/hero-books.png" alt="Книжная полка Буккроссинга">
+      <div class="hero-stats">
+        <div><strong id="statCards">0</strong><span>карточек в системе</span></div>
+        <div><strong id="statUsers">0</strong><span>читателей</span></div>
+        <div><strong>4</strong><span>статуса карточки</span></div>
       </div>
     </div>
-
-    <div class="section-title">
-      <h2>Как это работает</h2>
-      <p>Четыре шага до новой книги</p>
+    <div class="hero-img">
+      <img src="img/hero-books.png" alt="Книжная полка Буккроссинга">
     </div>
-    <div class="steps">
-      <article class="card step"><span class="step-num">1</span><h3>Регистрация</h3><p>ФИО, телефон, e-mail, логин и пароль. Вход в систему — сразу.</p></article>
-      <article class="card step"><span class="step-num">2</span><h3>Карточка</h3><p>Автор, название и роль книги: поделиться или получить.</p></article>
-      <article class="card step"><span class="step-num">3</span><h3>Проверка</h3><p>Администратор публикует карточку в общий реестр.</p></article>
-      <article class="card step"><span class="step-num">4</span><h3>Совпадение</h3><p>Вкладка «Совпадения» покажет встречи ваших книг с чужими.</p></article>
+  </div>
+
+  <div class="section-title">
+    <h2>Как это работает</h2>
+    <p>Четыре шага до новой книги</p>
+  </div>
+  <div class="steps">
+    <article class="card step"><span class="step-num">1</span><h3>Регистрация</h3><p>ФИО, телефон, e-mail, логин и пароль. Вход в систему — сразу.</p></article>
+    <article class="card step"><span class="step-num">2</span><h3>Карточка</h3><p>Автор, название и роль книги: поделиться или получить.</p></article>
+    <article class="card step"><span class="step-num">3</span><h3>Проверка</h3><p>Администратор публикует карточку в общий реестр.</p></article>
+    <article class="card step"><span class="step-num">4</span><h3>Совпадение</h3><p>Вкладка «Совпадения» покажет встречи ваших книг с чужими.</p></article>
+  </div>
+
+  <div class="card demo-hint">
+    <h3>🧪 Демо-доступ для проверки</h3>
+    <p><b>Пользователи:</b> <code>петров</code>, <code>сидорова</code>, <code>козлова</code>, <code>васильев</code>, <code>николаева</code> — пароль у всех <code>Пароль123</code></p>
+    <p><b>Администратор:</b> логин <code>admin</code>, пароль <code>bookworm</code></p>
+    <div class="hero-actions" style="margin-top:12px">
+      <button type="button" class="btn btn-outline btn-sm" id="demoUserBtn">Войти как петров</button>
+      <button type="button" class="btn btn-outline btn-sm" id="demoAdminBtn">Войти как админ</button>
     </div>
-
-    <div class="card demo-hint">
-      <h3>🧪 Демо-доступ для проверки</h3>
-      <p><b>Пользователи:</b> <code>петров</code>, <code>сидорова</code>, <code>козлова</code>, <code>васильев</code>, <code>николаева</code> — пароль у всех <code>Пароль123</code></p>
-      <p><b>Администратор:</b> логин <code>admin</code>, пароль <code>bookworm</code></p>
-      <div class="hero-actions" style="margin-top:12px">
-        <button type="button" class="btn btn-outline btn-sm" id="demoUserBtn">Войти как петров</button>
-        <button type="button" class="btn btn-outline btn-sm" id="demoAdminBtn">Войти как админ</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ РЕГИСТРАЦИЯ ============ -->
-  <section class="view" id="view-register" aria-labelledby="regTitle">
-    <div class="card form-card">
-      <div class="auth-banner"><img src="img/auth-reading.png" alt="Читатели обмениваются книгами"></div>
-      <div class="form-head">
-        <span class="form-icon" aria-hidden="true">📝</span>
-        <div>
-          <h2 id="regTitle">Регистрация</h2>
-          <p>Все поля обязательны · после регистрации вы сразу войдёте в систему</p>
-        </div>
-      </div>
-
-      <form id="registerForm" novalidate>
-        <div class="field">
-          <label for="regLogin">Логин <span class="req">*</span></label>
-          <input id="regLogin" name="login" type="text" placeholder="Только кириллица, не менее 6 символов" autocomplete="username">
-          <p class="error" id="err-regLogin" role="alert"></p>
-        </div>
-
-        <div class="field">
-          <label for="regPassword">Пароль <span class="req">*</span></label>
-          <div class="input-wrap">
-            <input id="regPassword" name="password" type="password" placeholder="8–20 символов" autocomplete="new-password" aria-describedby="pwChecklist">
-            <button type="button" class="eye" id="pwEye" aria-label="Показать или скрыть пароль">👁</button>
-          </div>
-          <ul class="pw-checklist" id="pwChecklist">
-            <li data-rule="len">длина 8–20 символов</li>
-            <li data-rule="upper">заглавная буква</li>
-            <li data-rule="lower">строчная буква</li>
-            <li data-rule="digit">цифра</li>
-          </ul>
-          <p class="error" id="err-regPassword" role="alert"></p>
-          <p class="hint">Пароль хранится в базе только в виде хэша (SHA-256 + соль).</p>
-        </div>
-
-        <div class="field">
-          <label for="regPassword2">Пароль повторно <span class="req">*</span></label>
-          <input id="regPassword2" name="password2" type="password" placeholder="Повторите пароль" autocomplete="new-password">
-          <p class="error" id="err-regPassword2" role="alert"></p>
-        </div>
-
-        <div class="field">
-          <label for="regFio">ФИО <span class="req">*</span></label>
-          <input id="regFio" name="fio" type="text" placeholder="Иванов Иван Иванович" autocomplete="name">
-          <p class="error" id="err-regFio" role="alert"></p>
-          <p class="hint">Три слова кириллицей, каждое с заглавной буквы.</p>
-        </div>
-
-        <div class="field">
-          <label for="regPhone">Телефон <span class="req">*</span></label>
-          <input id="regPhone" name="phone" type="tel" placeholder="+7(XXX)-XXX-XX-XX" autocomplete="tel" inputmode="tel">
-          <p class="error" id="err-regPhone" role="alert"></p>
-          <p class="hint">Маска подставляется автоматически при вводе.</p>
-        </div>
-
-        <div class="field">
-          <label for="regEmail">Электронная почта <span class="req">*</span></label>
-          <input id="regEmail" name="email" type="email" placeholder="example@mail.ru" autocomplete="email">
-          <p class="error" id="err-regEmail" role="alert"></p>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-lg btn-block">Зарегистрироваться</button>
-        <p class="form-switch">Уже есть аккаунт? <button type="button" class="link-btn" data-nav="login">Войти</button></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============ АВТОРИЗАЦИЯ ============ -->
-  <section class="view" id="view-login" aria-labelledby="loginTitle">
-    <div class="card form-card">
-      <div class="auth-banner"><img src="img/auth-reading.png" alt="Читатели обмениваются книгами"></div>
-      <div class="form-head">
-        <span class="form-icon" aria-hidden="true">🔐</span>
-        <div>
-          <h2 id="loginTitle">Авторизация</h2>
-          <p>Логин и пароль зарегистрированного пользователя</p>
-        </div>
-      </div>
-
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label for="loginLogin">Логин <span class="req">*</span></label>
-          <input id="loginLogin" name="login" type="text" placeholder="Ваш логин" autocomplete="username">
-          <p class="error" id="err-loginLogin" role="alert"></p>
-        </div>
-        <div class="field">
-          <label for="loginPassword">Пароль <span class="req">*</span></label>
-          <input id="loginPassword" name="password" type="password" placeholder="Ваш пароль" autocomplete="current-password">
-          <p class="error" id="err-loginPassword" role="alert"></p>
-        </div>
-
-        <div class="lock-box" id="lockBox" hidden>
-          🔒 Вход заблокирован: <b id="lockSeconds">30</b> с. Попыток входа: <b id="lockFails">0</b> из 3.
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">Войти</button>
-        <p class="form-switch">Нет аккаунта? <button type="button" class="link-btn" data-nav="register">Зарегистрироваться</button></p>
-        <p class="hint center">Администратор входит здесь же: <code>admin</code> / <code>bookworm</code></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============ КАРТОЧКИ ============ -->
-  <section class="view" id="view-cards" aria-labelledby="cardsTitle">
-    <div class="page-head">
-      <div>
-        <h2 id="cardsTitle">Карточки книг</h2>
-        <p id="cardsSubtitle">Реестр опубликованных карточек читателей</p>
-      </div>
-      <button type="button" class="btn btn-primary" data-nav="create">+ Новая карточка</button>
-    </div>
-
-    <div class="tabs spine-tabs" id="cardsTabs" role="tablist" aria-label="Вкладки карточек">
-      <button type="button" class="tab" data-tab="active" role="tab">Активные</button>
-      <button type="button" class="tab" data-tab="mine" role="tab">Мои</button>
-      <button type="button" class="tab" data-tab="archive" role="tab">Архив</button>
-      <button type="button" class="tab" data-tab="matches" role="tab">🤝 Совпадения</button>
-    </div>
-
-    <div class="toolbar" id="cardsToolbar">
-      <div class="field grow">
-        <label for="cardsSearch" class="visually-hidden">Поиск по автору и названию</label>
-        <input id="cardsSearch" type="search" placeholder="Поиск по автору и названию…">
-      </div>
-      <div class="field">
-        <label for="cardsType" class="visually-hidden">Фильтр по типу</label>
-        <select id="cardsType">
-          <option value="all">Все типы</option>
-          <option value="share">Готов поделиться</option>
-          <option value="want">Хочу в свою библиотеку</option>
-        </select>
-      </div>
-    </div>
-
-    <div id="cardsList" class="cards-grid"></div>
-    <div id="cardsEmpty" class="card empty" hidden>
-      <img src="img/empty-shelf.png" alt="" aria-hidden="true">
-      <h3 id="cardsEmptyTitle">Здесь пока пусто</h3>
-      <p id="cardsEmptyText"></p>
-      <button type="button" class="btn btn-primary" data-nav="create">Создать карточку</button>
-    </div>
-    <div class="pagination" id="cardsPagination"></div>
-  </section>
-
-  <!-- ============ НОВАЯ КАРТОЧКА ============ -->
-  <section class="view" id="view-create" aria-labelledby="createTitle">
-    <div class="card form-card">
-      <div class="form-head">
-        <span class="form-icon" aria-hidden="true">📚</span>
-        <div>
-          <h2 id="createTitle">Новая карточка</h2>
-          <p>После отправки карточка уйдёт на рассмотрение администратору</p>
-        </div>
-      </div>
-
-      <form id="createForm" novalidate>
-        <fieldset class="radio-tiles" id="typeTiles">
-          <legend>Роль книги <span class="req">*</span></legend>
-          <div class="tiles-row">
-            <label class="tile">
-              <input type="radio" name="cardType" value="share">
-              <span class="tile-icon" aria-hidden="true">🤲</span>
-              <b>Готов поделиться</b>
-              <small>книга есть у меня и отправится новому читателю</small>
-            </label>
-            <label class="tile">
-              <input type="radio" name="cardType" value="want">
-              <span class="tile-icon" aria-hidden="true">⭐</span>
-              <b>Хочу в свою библиотеку</b>
-              <small>ищу эту книгу для себя</small>
-            </label>
-          </div>
-          <p class="error" id="err-cardType" role="alert"></p>
-        </fieldset>
-
-        <div class="field">
-          <label for="cardAuthor">Автор книги <span class="req">*</span></label>
-          <input id="cardAuthor" name="author" type="text" placeholder="Например: Бунин И. А.">
-          <p class="error" id="err-cardAuthor" role="alert"></p>
-        </div>
-
-        <div class="field">
-          <label for="cardTitle">Название книги <span class="req">*</span></label>
-          <input id="cardTitle" name="title" type="text" placeholder="Например: Тёмные аллеи">
-          <p class="error" id="err-cardTitle" role="alert"></p>
-        </div>
-
-        <p class="optional-sep">Дополнительно <small>(по желанию)</small></p>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="cardPublisher">Издательство</label>
-            <input id="cardPublisher" name="publisher" type="text" placeholder="Например: Эксмо">
-          </div>
-          <div class="field">
-            <label for="cardYear">Год издания</label>
-            <input id="cardYear" name="year" type="number" min="1450" max="2026" placeholder="2018">
-            <p class="error" id="err-cardYear" role="alert"></p>
-          </div>
-        </div>
-
-        <div class="field-row">
-          <div class="field">
-            <label for="cardBinding">Переплёт</label>
-            <select id="cardBinding" name="binding">
-              <option value="">— не указан —</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cardCondition">Состояние книги</label>
-            <select id="cardCondition" name="condition">
-              <option value="">— не указано —</option>
-            </select>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn-primary btn-lg btn-block">Отправить</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============ ПАНЕЛЬ АДМИНИСТРАТОРА ============ -->
-  <section class="view" id="view-admin" aria-labelledby="adminTitle">
-    <div class="page-head">
-      <div>
-        <h2 id="adminTitle">Панель администратора</h2>
-        <p>Все карточки пользователей · публикация и отклонение с причиной</p>
-      </div>
-      <span class="badge badge-admin">ADMIN</span>
-    </div>
-
-    <div class="stats" id="adminStats"></div>
-
-    <div class="card admin-tools">
-      <div class="tools-row">
-        <div class="field">
-          <label for="admOwner">Поиск по ФИО владельца</label>
-          <input id="admOwner" type="search" placeholder="Например: Петров">
-        </div>
-        <div class="field">
-          <label for="admStatus">Статус</label>
-          <select id="admStatus">
-            <option value="all">Все статусы</option>
-            <option value="new">На рассмотрении</option>
-            <option value="active">Активная</option>
-            <option value="rejected">Отклонена</option>
-            <option value="archived">В архиве</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="admType">Тип</label>
-          <select id="admType">
-            <option value="all">Все типы</option>
-            <option value="share">Готов поделиться</option>
-            <option value="want">Хочу в свою библиотеку</option>
-          </select>
-        </div>
-        <div class="field-pair">
-          <div class="field">
-            <label for="admDateFrom">Дата с</label>
-            <input id="admDateFrom" type="date">
-          </div>
-          <div class="field">
-            <label for="admDateTo">по</label>
-            <input id="admDateTo" type="date">
-          </div>
-        </div>
-        <div class="field field-btn">
-          <label class="visually-hidden">Сброс фильтров</label>
-          <button type="button" class="btn btn-outline" id="admReset">Сбросить</button>
-        </div>
-      </div>
-      <p class="hint" id="admCount"></p>
-    </div>
-
-    <div class="mass-bar" id="massBar">
-      <label class="check-label"><input type="checkbox" id="admSelectAll"> Выбрать все на рассмотрении</label>
-      <button type="button" class="btn btn-primary btn-sm" id="admPublishSelected" disabled>✔ Опубликовать выбранные (<span id="selCount">0</span>)</button>
-    </div>
-
-    <div class="table-wrap card">
-      <table class="adm-table" id="admTable">
-        <thead>
-          <tr><th></th><th>Карточка</th><th>Владелец</th><th>Тип</th><th>Статус</th><th>Дата</th><th>Действия</th></tr>
-        </thead>
-        <tbody id="admBody"></tbody>
-      </table>
-      <div id="admEmpty" class="empty" hidden>
-        <img src="img/empty-shelf.png" alt="" aria-hidden="true">
-        <h3>Ничего не найдено</h3>
-        <p>Измените фильтры или поисковый запрос.</p>
-      </div>
-    </div>
-    <div class="pagination" id="admPagination"></div>
-  </section>
-
+  </div>
 </main>
 
 <nav class="bottom-nav" aria-label="Навигация">
-  <button type="button" data-nav="home" class="bnav active"><span>🏠</span>Главная</button>
-  <button type="button" data-nav="cards" class="bnav"><span>📚</span>Карточки</button>
-  <button type="button" data-nav="create" class="bnav"><span>➕</span>Новая</button>
-  <button type="button" data-nav="admin" class="bnav"><span>⚙️</span>Админка</button>
-  <button type="button" data-nav="login" class="bnav" id="bnavAuth"><span>👤</span>Вход</button>
+  <a href="index.html" class="bnav active"><span>🏠</span>Главная</a>
+  <a href="cards.html" class="bnav"><span>📚</span>Карточки</a>
+  <a href="create.html" class="bnav"><span>➕</span>Новая</a>
+  <a href="admin.html" class="bnav"><span>⚙️</span>Админка</a>
+  <a href="login.html" class="bnav" id="bnavAuth"><span>👤</span>Вход</a>
 </nav>
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
-
 <div class="modal-backdrop" id="modalBackdrop" hidden>
   <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <h3 id="modalTitle"></h3>
@@ -394,6 +90,7 @@
 <script src="js/config.js"></script>
 <script src="js/sha256.js"></script>
 <script src="js/db.js"></script>
-<script src="js/app.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
 </body>
 </html>

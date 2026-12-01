@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Панель администратора — Буккроссинг</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Буккроссинг — на главную">
+      <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
+      <span class="logo-text">Буккроссинг</span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-btn">Главная</a>
+      <a href="cards.html" class="nav-btn">Карточки</a>
+      <a href="create.html" class="nav-btn">Новая карточка</a>
+      <a href="admin.html" class="nav-btn active">Админка</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="page-head">
+    <div>
+      <h1>Панель администратора</h1>
+      <p>Все карточки пользователей · публикация и отклонение с причиной</p>
+    </div>
+    <span class="badge badge-admin">ADMIN</span>
+  </div>
+
+  <div class="stats" id="adminStats"></div>
+
+  <div class="card admin-tools">
+    <div class="tools-row">
+      <div class="field">
+        <label for="admOwner">Поиск по ФИО владельца</label>
+        <input id="admOwner" type="search" placeholder="Например: Петров">
+      </div>
+      <div class="field">
+        <label for="admStatus">Статус</label>
+        <select id="admStatus">
+          <option value="all">Все статусы</option>
+          <option value="new">На рассмотрении</option>
+          <option value="active">Активная</option>
+          <option value="rejected">Отклонена</option>
+          <option value="archived">В архиве</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="admType">Тип</label>
+        <select id="admType">
+          <option value="all">Все типы</option>
+          <option value="share">Готов поделиться</option>
+          <option value="want">Хочу в свою библиотеку</option>
+        </select>
+      </div>
+      <div class="field-pair">
+        <div class="field">
+          <label for="admDateFrom">Дата с</label>
+          <input id="admDateFrom" type="date">
+        </div>
+        <div class="field">
+          <label for="admDateTo">по</label>
+          <input id="admDateTo" type="date">
+        </div>
+      </div>
+      <div class="field field-btn">
+        <label class="visually-hidden">Сброс фильтров</label>
+        <a class="btn btn-outline" id="admReset" href="admin.html">Сбросить</a>
+      </div>
+    </div>
+    <p class="hint" id="admCount"></p>
+  </div>
+
+  <div class="mass-bar">
+    <label class="check-label"><input type="checkbox" id="admSelectAll"> Выбрать все на рассмотрении</label>
+    <button type="button" class="btn btn-primary btn-sm" id="admPublishSelected" disabled>✔ Опубликовать выбранные (<span id="selCount">0</span>)</button>
+  </div>
+
+  <div class="table-wrap card">
+    <table class="adm-table">
+      <thead>
+        <tr><th></th><th>Карточка</th><th>Владелец</th><th>Тип</th><th>Статус</th><th>Дата</th><th>Действия</th></tr>
+      </thead>
+      <tbody id="admBody"></tbody>
+    </table>
+    <div id="admEmpty" class="empty" hidden>
+      <img src="img/empty-shelf.png" alt="" aria-hidden="true">
+      <h3>Ничего не найдено</h3>
+      <p>Измените фильтры или поисковый запрос.</p>
+    </div>
+  </div>
+  <div class="pagination" id="admPagination"></div>
+</main>
+
+<nav class="bottom-nav" aria-label="Навигация">
+  <a href="index.html" class="bnav"><span>🏠</span>Главная</a>
+  <a href="cards.html" class="bnav"><span>📚</span>Карточки</a>
+  <a href="create.html" class="bnav"><span>➕</span>Новая</a>
+  <a href="admin.html" class="bnav active"><span>⚙️</span>Админка</a>
+  <a href="login.html" class="bnav" id="bnavAuth"><span>👤</span>Вход</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sha256.js"></script>
+<script src="js/db.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
