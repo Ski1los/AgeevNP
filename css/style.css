@@ -25,6 +25,8 @@
 }
 
 *{box-sizing:border-box}
+/* Атрибут hidden всегда сильнее любых display из классов */
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{
   margin:0;
