@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Дизайн-система — Буккроссинг</title>
+<link rel="stylesheet" href="mockups.css"><style>
+.pl{display:flex;gap:14px;flex-wrap:wrap;max-width:1200px}
+.sw-card{width:170px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sw-card .c{height:64px}
+.sw-card .t{padding:8px 10px;font-size:12px}
+.sw-card .t b{display:block;font-size:13px}
+.gs{display:flex;gap:6px;align-items:flex-end;max-width:1200px}
+.gs div{background:var(--accent);width:36px;border-radius:4px 4px 0 0;position:relative}
+.gs span{position:absolute;bottom:-20px;left:0;font-size:11px;color:var(--muted)}
+table.cmp{border-collapse:collapse;background:#fff;font-size:13px}
+table.cmp td,table.cmp th{border:1px solid var(--line);padding:7px 10px;text-align:left}
+h2{margin:30px auto 10px;max-width:1200px}
+</style></head><body>
+<div class="mhead"><h1>Дизайн-система «Буккроссинг»</h1><p>Акцентный цвет = N mod 6 (в макетах N = 7 → 1 — синий). Остальные цвета нейтральные.</p></div>
+
+<h2>Палитра (контраст текста с фоном ≥ 4.5:1)</h2>
+<div class="pl">
+  <div class="sw-card"><div class="c" style="background:#2563eb"></div><div class="t"><b>Акцент #2563eb</b>белый текст: 5.2:1 ✓</div></div>
+  <div class="sw-card"><div class="c" style="background:#1d4ed8"></div><div class="t"><b>Акц. тёмный #1d4ed8</b>на белом: 6.7:1 ✓</div></div>
+  <div class="sw-card"><div class="c" style="background:#dbeafe"></div><div class="t"><b>Плашка #dbeafe</b>текст #1e3a8a: 8.9:1 ✓</div></div>
+  <div class="sw-card"><div class="c" style="background:#1c1917"></div><div class="t"><b>Чернила #1c1917</b>на белом: 16.4:1 ✓</div></div>
+  <div class="sw-card"><div class="c" style="background:#991b1b"></div><div class="t"><b>Danger #991b1b</b>на белом: 7.7:1 ✓</div></div>
+  <div class="sw-card"><div class="c" style="background:#166534"></div><div class="t"><b>Success #166534</b>на #dcfce7: 5.6:1 ✓</div></div>
+  <div class="sw-card"><div class="c" style="background:#92400e"></div><div class="t"><b>Warning #92400e</b>на #fef3c7: 6.0:1 ✓</div></div>
+  <div class="sw-card"><div class="c" style="background:#f6f5f2"></div><div class="t"><b>Фон #f6f5f2</b>текст #1c1917 ✓</div></div>
+</div>
+
+<h2>Типографика и сетка 6 px</h2>
+<div class="gs">
+  <div style="height:96px"><span>96</span></div><div style="height:72px"><span>72</span></div>
+  <div style="height:60px"><span>60</span></div><div style="height:48px"><span>48</span></div>
+  <div style="height:36px"><span>36</span></div><div style="height:24px"><span>24</span></div>
+  <div style="height:18px"><span>18</span></div><div style="height:12px"><span>12</span></div>
+  <div style="height:6px"><span>6</span></div>
+</div>
+<p style="max-width:1200px;color:var(--muted)">Отступы кратны 6 px · радиусы 10–14 px · тени мягкие · шрифт системный: H1 26/32, H2 20/26, текст 14/21, подписи 12–13.</p>
+
+<h2>Брейкпоинты и интерактив</h2>
+<table class="cmp">
+  <tr><th>Ширина</th><th>Раскладка</th></tr>
+  <tr><td>390 px (телефон)</td><td>1 колонка карточек · нижняя навигация · таблица админки → список карточек</td></tr>
+  <tr><td>768 px (планшет)</td><td>2 колонки карточек · верхняя навигация · таблица с горизонтальным скроллом</td></tr>
+  <tr><td>1280 px (десктоп)</td><td>3 колонки карточек · сетка фильтров в одну строку</td></tr>
+</table>
+<p style="max-width:1200px;color:var(--muted)">Минимальный интерактив 44×44 px · иконки с aria-подписями · анимации ≤ 500 мс, отключаются prefers-reduced-motion · иконки-кнопки имеют текстовые подписи (aria-label).</p>
+</body></html>

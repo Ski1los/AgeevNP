@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Макет — Форма карточки</title><link rel="stylesheet" href="mockups.css"></head><body>
+<div class="mhead"><h1>Формирование карточки</h1><p>Обязательные: роль (Radio), автор, название · необязательные: издательство, год, переплёт, состояние</p></div>
+<div class="frames">
+
+<div class="frame-wrap">
+  <div class="frame-label">Заполненная форма</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">петров</span></div>
+    <div class="card">
+      <div class="f"><label>Роль книги *</label>
+        <div class="tiles">
+          <div class="tile on"><span class="ic">🤲</span><span><b>Готов поделиться</b><small>книга есть у меня и отправится новому читателю</small></span></div>
+          <div class="tile"><span class="ic">⭐</span><span><b>Хочу в свою библиотеку</b><small>ищу эту книгу для себя</small></span></div>
+        </div></div>
+      <div class="f"><label>Автор книги *</label><input value="Бунин И. А."></div>
+      <div class="f"><label>Название книги *</label><input value="Тёмные аллеи"></div>
+      <p style="font-weight:800;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:14px 0 10px">Дополнительно <small>(по желанию)</small></p>
+      <div class="f"><label>Издательство</label><input value="Эксмо"></div>
+      <div class="f"><label>Год издания</label><input value="2018"></div>
+      <div class="f"><label>Переплёт</label><select><option>Твёрдый</option><option>Мягкий</option></select></div>
+      <div class="f"><label>Состояние книги</label><select><option>Нормальное</option><option>Идеальное</option><option>Требует внимания</option><option>Потёрта обложка</option><option>Есть подписи внутри</option></select></div>
+      <button class="btn p blk">Отправить</button>
+      <p class="hint" style="text-align:center">После отправки карточка уйдёт на рассмотрение администратору.</p>
+    </div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn"><span>📚</span>Карточки</div><div class="bn on"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Отличительная черта:</b> роль книги выбирается большими плитками Radio с пояснением, а не обычной точкой.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Состояние с ошибками обязательных полей</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">петров</span></div>
+    <div class="card">
+      <div class="f"><label>Роль книги *</label>
+        <div class="tiles">
+          <div class="tile"><span class="ic">🤲</span><span><b>Готов поделиться</b><small>книга есть у меня</small></span></div>
+          <div class="tile"><span class="ic">⭐</span><span><b>Хочу в свою библиотеку</b><small>ищу книгу</small></span></div>
+        </div>
+        <p class="err">Выберите роль книги</p></div>
+      <div class="f"><label>Автор книги *</label><input class="bad"><p class="err">Укажите автора книги</p></div>
+      <div class="f"><label>Название книги *</label><input class="bad"><p class="err">Укажите название книги</p></div>
+      <div class="f"><label>Год издания</label><input class="bad" value="1200"><p class="err">Год: целое число от 1450 до 2100</p></div>
+      <button class="btn p blk">Отправить</button>
+    </div>
+    <div class="toasts"><div class="toast">Заполните обязательные поля<span class="x">×</span></div></div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn"><span>📚</span>Карточки</div><div class="bn on"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Правила:</b> ошибки выводятся под полями; год — с ограничением CHECK (1450–2100); переплёт и состояние — из справочников.</div>
+</div>
+
+</div></body></html>

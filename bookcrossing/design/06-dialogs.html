@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Макет — Диалоги</title><link rel="stylesheet" href="mockups.css"></head><body>
+<div class="mhead"><h1>Диалоги действий</h1><p>Подтверждение удаления · причина отклонения (обязательна) · всплывающие сообщения</p></div>
+<div class="frames">
+
+<div class="frame-wrap">
+  <div class="frame-label">Подтверждение «мягкого» удаления</div>
+  <div class="frame" style="display:grid;place-items:center">
+    <div style="width:100%">
+      <div class="card" style="box-shadow:0 24px 60px rgba(0,0,0,.25)">
+        <h3 style="margin:0 0 10px">Убрать карточку в архив?</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 14px">Карточка «Преступление и наказание» скроется из реестра, её можно будет вернуть.</p>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn o">Отмена</button><button class="btn p">Убрать в архив</button></div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:10px">Затемнение фоном — фокус на решении; действие журналируется.</p>
+    </div>
+  </div>
+  <div class="frame-caption"><b>Отличительная черта:</b> удаление всегда двухшаговое — диалог подтверждения, «мягкое» удаление обратимо.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Отклонение карточки — причина обязательна</div>
+  <div class="frame" style="display:grid;place-items:center">
+    <div style="width:100%">
+      <div class="card" style="box-shadow:0 24px 60px rgba(0,0,0,.25)">
+        <h3 style="margin:0 0 10px">Отклонить карточку</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 10px">Карточка «<b>Обломов</b>». Причина отклонения обязательна:</p>
+        <div class="f"><textarea rows="3" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;min-height:80px">Дубликат: аналогичная карточка уже опубликована</textarea><p class="err">Укажите причину отклонения</p></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn o">Отмена</button><button class="btn d">✖ Отклонить</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="frame-caption"><b>Правило:</b> пустая причина блокирует кнопку-действие; причина и дата сохраняются в карточку и журнал.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Всплывающие сообщения: автозакрытие 4 с + ручной крестик</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">ADMIN</span></div>
+    <div class="toasts" style="top:60px">
+      <div class="toast ok">Карточка «Тёмные аллеи» опубликована<span class="x">×</span></div>
+      <div class="toast">Опубликовано карточек: 2<span class="x">×</span></div>
+      <div class="toast" style="background:var(--rej-ink)">Статус изменён: «Отклонена»<span class="x">×</span></div>
+    </div>
+    <div class="card"><p style="color:var(--muted);font-size:13px;margin:0">Любое действие администратора и пользователя сопровождается всплывающим сообщением: успех (зелёный), нейтральное (тёмный), ошибка (красный). Сообщение закрывается крестиком или само через 4 секунды.</p></div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn on"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Правило:</b> тосты не блокируют интерфейс и исчезают не дольше 500 мс (анимация ухода).</div>
+</div>
+
+</div></body></html>
