@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Макет — Панель администратора</title><link rel="stylesheet" href="mockups.css"></head><body>
+<div class="mhead"><h1>Панель администратора — 1280 / 768 / 390</h1><p>admin / bookworm · фильтры (статус, тип, диапазон дат, ФИО владельца) · пагинация по 10 строк · массовая публикация флажками</p></div>
+<div class="frames">
+
+<div class="frame-wrap desktop">
+  <div class="frame-label">1280 px — десктоп</div>
+  <div class="frame desktop1280">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">ADMIN</span></div>
+    <div class="stats"><div class="stat"><b>14</b>всего</div><div class="stat"><b>2</b>на рассм.</div><div class="stat"><b>8</b>активные</div><div class="stat"><b>2</b>отклонены</div><div class="stat"><b>2</b>архив</div></div>
+    <div class="card" style="margin-bottom:10px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end">
+      <div class="f" style="margin:0"><label>Поиск по ФИО владельца</label><input placeholder="Например: Петров"></div>
+      <div class="f" style="margin:0"><label>Статус</label><select><option>На рассмотрении</option><option>Все статусы</option></select></div>
+      <div class="f" style="margin:0"><label>Тип</label><select><option>Все типы</option></select></div>
+      <div class="f" style="margin:0"><label>Дата с … по …</label><input type="date"></div>
+      <button class="btn o">Сбросить</button>
+    </div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="check"><input type="checkbox" checked> Выбрать все на рассмотрении</span>
+      <button class="btn p sm">✔ Опубликовать выбранные (2)</button>
+    </div>
+    <div class="card" style="padding:6px">
+      <table class="table">
+        <tr><th></th><th>Карточка</th><th>Владелец</th><th>Тип</th><th>Статус</th><th>Дата</th><th>Действия</th></tr>
+        <tr><td><span class="check"><input type="checkbox" checked></span></td><td><b>Преступление и наказание</b><br><small>Достоевский Ф. М.</small></td><td>Петров Пётр Сергеевич<br><small>@петров</small></td><td><span class="tchip">Поделиться</span></td><td><span class="badge b-new">На рассмотрении</span></td><td>30.11.2026</td><td style="display:flex;gap:5px"><button class="btn p sm">✔ Опубликовать</button><button class="btn d sm">✖ Отклонить</button></td></tr>
+        <tr><td><span class="check"><input type="checkbox" checked></span></td><td><b>Обломов</b><br><small>Гончаров И. А.</small></td><td>Сидорова Анна Павловна<br><small>@сидорова</small></td><td><span class="tchip">Поделиться</span></td><td><span class="badge b-new">На рассмотрении</span></td><td>01.12.2026</td><td style="display:flex;gap:5px"><button class="btn p sm">✔ Опубликовать</button><button class="btn d sm">✖ Отклонить</button></td></tr>
+        <tr><td></td><td><b>Тёмные аллеи</b><br><small>Бунин И. А.</small></td><td>Петров Пётр Сергеевич<br><small>@петров</small></td><td><span class="tchip">Поделиться</span></td><td><span class="badge b-act">Активная</span></td><td>19.11.2026</td><td>—</td></tr>
+        <tr><td></td><td><b>Гроза</b><br><small>Островский А. Н.</small></td><td>Козлова Мария Игоревна<br><small>@козлова</small></td><td><span class="tchip w">Хочу</span></td><td><span class="badge b-rej">Отклонена</span><br><small>Дубликат · 29.11</small></td><td>29.11.2026</td><td>—</td></tr>
+      </table>
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px">Показано 4 из 14 · страница 1 из 2 (по 10 строк) · ‹ 1 2 ›</div>
+  </div>
+  <div class="frame-caption"><b>Отличительная черта:</b> массовая публикация выбранных карточек флажками без перезагрузки страницы + живая статистика по статусам.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">768×1024 — планшет</div>
+  <div class="frame tab768" style="padding:20px">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">ADMIN</span></div>
+    <div class="stats"><div class="stat"><b>14</b>всего</div><div class="stat"><b>2</b>на рассм.</div><div class="stat"><b>8</b>актив.</div><div class="stat"><b>2</b>откл.</div><div class="stat"><b>2</b>архив</div></div>
+    <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div class="f" style="margin:0"><label>Поиск по ФИО</label><input></div>
+      <div class="f" style="margin:0"><label>Статус</label><select></select></div>
+      <div class="f" style="margin:0"><label>Тип</label><select></select></div>
+      <div class="f" style="margin:0"><label>Даты</label><input type="date"></div>
+    </div>
+    <div class="card" style="padding:6px">
+      <table class="table">
+        <tr><th>Карточка</th><th>Владелец</th><th>Статус</th><th>Действия</th></tr>
+        <tr><td><b>Преступление и наказание</b><br><small>Достоевский Ф. М.</small></td><td>Петров П. С.</td><td><span class="badge b-new">На рассмотрении</span></td><td style="display:flex;gap:5px"><button class="btn p sm">✔</button><button class="btn d sm">✖</button></td></tr>
+        <tr><td><b>Обломов</b><br><small>Гончаров И. А.</small></td><td>Сидорова А. П.</td><td><span class="badge b-new">На рассмотрении</span></td><td style="display:flex;gap:5px"><button class="btn p sm">✔</button><button class="btn d sm">✖</button></td></tr>
+        <tr><td><b>Тёмные аллеи</b><br><small>Бунин И. А.</small></td><td>Петров П. С.</td><td><span class="badge b-act">Активная</span></td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="frame-caption"><b>Планшет:</b> фильтры в две колонки, таблица компактнее — иконки-действия с aria-подписями.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">390 px — телефон: таблица сжимается в список карточек</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">ADMIN</span></div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span class="check"><input type="checkbox"> Все на рассмотрении</span>
+      <button class="btn p sm">✔ Опубликовать (0)</button>
+    </div>
+    <div class="card" style="padding:12px;margin-bottom:10px">
+      <b>Преступление и наказание</b><br><small>Достоевский Ф. М.</small>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:4px;font-size:12px;margin-top:8px">
+        <b style="color:var(--muted);font-size:10px">ВЛАДЕЛЕЦ</b><span>Петров Пётр Сергеевич · @петров</span>
+        <b style="color:var(--muted);font-size:10px">ТИП</b><span><span class="tchip">Поделиться</span></span>
+        <b style="color:var(--muted);font-size:10px">СТАТУС</b><span><span class="badge b-new">На рассмотрении</span></span>
+        <b style="color:var(--muted);font-size:10px">ДАТА</b><span>30.11.2026</span>
+        <b style="color:var(--muted);font-size:10px">ДЕЙСТВИЯ</b><span style="display:flex;gap:5px"><button class="btn p sm">✔ Опубликовать</button><button class="btn d sm">✖ Отклонить</button></span>
+      </div>
+    </div>
+    <div class="card" style="padding:12px;margin-bottom:10px">
+      <b>Обломов</b><br><small>Гончаров И. А.</small>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:4px;font-size:12px;margin-top:8px">
+        <b style="color:var(--muted);font-size:10px">ВЛАДЕЛЕЦ</b><span>Сидорова Анна Павловна · @сидорова</span>
+        <b style="color:var(--muted);font-size:10px">СТАТУС</b><span><span class="badge b-new">На рассмотрении</span></span>
+        <b style="color:var(--muted);font-size:10px">ДЕЙСТВИЯ</b><span style="display:flex;gap:5px"><button class="btn p sm">✔ Опубликовать</button><button class="btn d sm">✖ Отклонить</button></span>
+      </div>
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--muted)">Страница 1 из 2 · ‹ 1 2 ›</div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn on"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Правило:</b> при ширине 390 px таблица превращается в карточки со строкой-подписью у каждого поля — данных не теряется.</div>
+</div>
+
+</div></body></html>

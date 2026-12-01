@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Макет — Список карточек</title><link rel="stylesheet" href="mockups.css"></head><body>
+<div class="mhead"><h1>Список карточек — вкладки и состояния</h1><p>Сортировка по дате (новые сверху) · пагинация (3 + N mod 5 = 5) · номер страницы и фильтры в адресной строке (#/cards?tab=active&amp;page=2&amp;q=…)</p></div>
+<div class="frames">
+
+<div class="frame-wrap">
+  <div class="frame-label">Вкладка «Активные» — заполненный список</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">петров</span></div>
+    <div class="tabs"><div class="tab on">Активные</div><div class="tab">Мои</div><div class="tab">Архив</div><div class="tab">🤝 Совпадения</div></div>
+    <div class="f"><input placeholder="Поиск по автору и названию…"></div>
+    <div class="f"><select><option>Все типы</option><option>Готов поделиться</option><option>Хочу в свою библиотеку</option></select></div>
+    <div class="bcard"><h4>Тёмные аллеи</h4><p class="au">Бунин И. А.</p>
+      <div class="meta"><span class="tchip">Готов поделиться</span><span>Эксмо · 2018 г.</span></div>
+      <div class="ownbox"><div class="ava">П</div><span><b>Петров Пётр Сергеевич</b><br>+7(916)-123-45-67 · petrov@example.com</span></div></div>
+    <div class="bcard want"><h4>Война и мир</h4><p class="au">Толстой Л. Н.</p>
+      <div class="meta"><span class="tchip w">Хочу в свою библиотеку</span><span>АСТ · 2015 г.</span></div>
+      <div class="ownbox"><div class="ava">С</div><span><b>Сидорова Анна Павловна</b><br>+7(925)-987-65-43 · sidorova@example.com</span></div></div>
+    <div class="bcard"><h4>Над пропастью во ржи</h4><p class="au">Сэлинджер Дж. Д.</p>
+      <div class="meta"><span class="tchip">Готов поделиться</span><span>Эксмо · 2019 г.</span></div>
+      <div class="ownbox"><div class="ava">К</div><span><b>Козлова Мария Игоревна</b><br>+7(903)-555-12-08 · kozlova@example.com</span></div></div>
+    <div style="text-align:center;font-size:12px;color:var(--muted)">Страница 1 из 2 · ‹ 1 2 › · 9 карточек</div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn on"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Отличительная черта:</b> вкладки-«корешки» книг и видимые контакты владельца (телефон и e-mail) на каждой карточке.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Вкладка «Мои» — статусы карточек</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">петров</span></div>
+    <div class="tabs"><div class="tab">Активные</div><div class="tab on">Мои</div><div class="tab">Архив</div><div class="tab">🤝 Совпадения</div></div>
+    <div class="bcard"><h4>Тёмные аллеи</h4><p class="au">Бунин И. А.</p>
+      <div class="meta"><span class="tchip">Готов поделиться</span><span class="badge b-act">Активная</span></div></div>
+    <div class="bcard"><h4>Отцы и дети</h4><p class="au">Тургенев И. С.</p>
+      <div class="meta"><span class="tchip w">Хочу в свою библиотеку</span><span class="badge b-act">Активная</span></div></div>
+    <div class="bcard"><h4>Преступление и наказание</h4><p class="au">Достоевский Ф. М.</p>
+      <div class="meta"><span class="tchip">Готов поделиться</span><span class="badge b-new">На рассмотрении</span></div>
+      <button class="btn o sm" style="margin-top:8px">📦 Убрать в архив</button></div>
+    <div style="text-align:center;font-size:12px;color:var(--muted)">Страница 1 из 1 · 3 карточки</div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn on"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Правило:</b> свои карточки видны со статусом; мягкое удаление — только «в архив», навсегда нельзя.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Вкладка «Архив» — отклонённые с причиной и датой</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">козлова</span></div>
+    <div class="tabs"><div class="tab">Активные</div><div class="tab">Мои</div><div class="tab on">Архив</div><div class="tab">🤝 Совпадения</div></div>
+    <div class="bcard want"><h4>Гроза</h4><p class="au">Островский А. Н.</p>
+      <div class="meta"><span class="tchip w">Хочу в свою библиотеку</span><span class="badge b-rej">Отклонена</span></div>
+      <div class="rejbox">✖ Отклонена администратором 29.11.2026 14:02<br>Причина: <b>Дубликат: аналогичная карточка уже опубликована</b></div>
+      <button class="btn o sm" style="margin-top:8px">↩ Вернуть</button></div>
+    <div class="bcard"><h4>Анна Каренина</h4><p class="au">Толстой Л. Н.</p>
+      <div class="meta"><span class="tchip">Готов поделиться</span><span class="badge b-arc">В архиве</span></div>
+      <div class="rejbox" style="background:var(--arch);color:var(--arch-ink)">📦 Снята владельцем как неактуальная · 29.11.2026</div>
+      <button class="btn o sm" style="margin-top:8px">↩ Вернуть</button>
+      <button class="btn d sm" style="margin-top:8px">🗑 Удалить навсегда</button></div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn on"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Правило:</b> у отклонённой карточки всегда видны причина и дата; архивную можно вернуть или удалить навсегда.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Вкладка «Совпадения» — автор или название без учёта регистра и е/ё</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">петров</span></div>
+    <div class="tabs"><div class="tab">Активные</div><div class="tab">Мои</div><div class="tab">Архив</div><div class="tab on">🤝 Совпадения</div></div>
+    <div class="bcard" style="border-left-color:var(--accent-dark)"><div style="font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:13px">🤝 Совпадение по названию</div>
+      <h4>Темные аллеи</h4><p class="au">Бунин И. А.</p>
+      <div class="ownbox"><div class="ava">С</div><span><b>Сидорова Анна Павловна</b><br>+7(925)-987-65-43 · sidorova@example.com</span></div>
+      <p style="font-size:12px;color:var(--muted);margin:6px 0 0">Совпало с вашей: «Тёмные аллеи» — Готов поделиться</p>
+      <button class="btn o sm" style="margin-top:8px">📞 Связаться</button></div>
+    <div class="bcard" style="border-left-color:var(--accent-dark)"><div style="font-weight:800;color:var(--accent-ink);background:var(--accent-soft);border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:13px">🤝 Совпадение по названию (различие только в регистре)</div>
+      <h4>над пропастью во ржи</h4><p class="au">Сэлинджер Дж. Д.</p>
+      <div class="ownbox"><div class="ava">В</div><span><b>Васильев Олег Дмитриевич</b><br>+7(911)-402-77-31 · vasilev@example.com</span></div>
+      <button class="btn o sm" style="margin-top:8px">📞 Связаться</button></div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn on"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Правило:</b> показываются активные карточки других пользователей с противоположным типом; «Тёмные/Темные» совпадают (е/ё), «Над пропастью…/над пропастью…» — регистр.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Пустое состояние списка</div>
+  <div class="frame" style="display:grid;place-items:center">
+    <div style="width:100%">
+      <div class="card" style="text-align:center;padding:26px">
+        <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.05em;margin-bottom:6px">Архив пуст</div>
+        <div style="font-size:52px;margin:6px 0">📚</div>
+        <h3 style="margin:4px 0">Здесь пока пусто</h3>
+        <p style="color:var(--muted);font-size:13px">Снятые и отклонённые карточки будут появляться здесь.</p>
+        <button class="btn p">Создать карточку</button>
+      </div>
+    </div>
+  </div>
+  <div class="frame-caption"><b>Состояние:</b> каждый список имеет собственный текст пустого состояния и подсказку действия.</div>
+</div>
+
+</div></body></html>

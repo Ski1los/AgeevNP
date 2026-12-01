@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Макет — Регистрация</title><link rel="stylesheet" href="mockups.css"></head><body>
+<div class="mhead"><h1>Регистрация — состояния формы</h1><p>Файл макета · реализован в register.html приложения</p></div>
+<div class="frames">
+
+<div class="frame-wrap">
+  <div class="frame-label">Состояние 1 — пустая форма</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">Гость</span></div>
+    <div class="card">
+      <div class="f"><label>Логин *</label><input placeholder="Только кириллица, не менее 6 символов"><p class="hint">Пример: иванов</p></div>
+      <div class="f"><label>Пароль *</label><input type="password" placeholder="8–20 символов">
+        <ul class="pwlist"><li class="ok">длина 8–20 символов</li><li class="ok">заглавная буква</li><li>строчная буква</li><li class="ok">цифра</li></ul></div>
+      <div class="f"><label>Пароль повторно *</label><input type="password" placeholder="Повторите пароль"></div>
+      <div class="f"><label>ФИО *</label><input placeholder="Иванов Иван Иванович"><p class="hint">Три слова кириллицей, каждое с заглавной буквы.</p></div>
+      <div class="f"><label>Телефон *</label><input placeholder="+7(XXX)-XXX-XX-XX"><p class="hint">Маска подставляется автоматически.</p></div>
+      <div class="f"><label>Электронная почта *</label><input placeholder="example@mail.ru"></div>
+      <button class="btn p blk">Зарегистрироваться</button>
+    </div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn on"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Отличительная черта:</b> живой чек-лист надёжности пароля — требования выполняются прямо при вводе.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Состояние 2 — ошибки валидации (под полями, после потери фокуса)</div>
+  <div class="frame">
+    <div class="hdr"><div class="logo">📖</div><b>Буккроссинг</b><div class="sp"></div><span class="chip-u">Гость</span></div>
+    <div class="card">
+      <div class="f"><label>Логин *</label><input class="bad" value="petrov123"><p class="err">Логин: только кириллица, не менее 6 символов</p></div>
+      <div class="f"><label>Пароль *</label><input class="bad" value="пароль"><p class="err">Нужны заглавная и строчная буквы и цифра</p></div>
+      <div class="f"><label>Пароль повторно *</label><input class="bad" value="пароль"><p class="err">Пароли не совпадают</p></div>
+      <div class="f"><label>ФИО *</label><input class="bad" value="петров вася"><p class="err">ФИО: три слова кириллицей, каждое с заглавной буквы</p></div>
+      <div class="f"><label>Телефон *</label><input class="bad" value="+7(916)1234567"><p class="err">Телефон: формат +7(XXX)-XXX-XX-XX</p></div>
+      <div class="f"><label>Электронная почта *</label><input class="bad" value="петров@mail"><p class="err">Введите корректный адрес электронной почты</p></div>
+      <button class="btn p blk">Зарегистрироваться</button>
+    </div>
+    <div class="bottom"><div class="bn"><span>🏠</span>Главная</div><div class="bn"><span>📚</span>Карточки</div><div class="bn"><span>➕</span>Новая</div><div class="bn"><span>⚙️</span>Админка</div><div class="bn on"><span>👤</span>Вход</div></div>
+  </div>
+  <div class="frame-caption"><b>Правила:</b> ошибка раскрывается под конкретным полем сразу после blur; уникальность логина перепроверяется «на сервере»; пароль сохраняется только как хэш; после успеха — авт вход.</div>
+</div>
+
+<div class="frame-wrap">
+  <div class="frame-label">Состояние 3 — успех (автоматический вход)</div>
+  <div class="frame" style="display:grid;place-items:center">
+    <div style="width:100%">
+      <div class="card" style="text-align:center;padding:28px">
+        <div style="font-size:44px">✅</div>
+        <h3 style="margin:8px 0">Регистрация завершена</h3>
+        <p style="color:var(--muted);font-size:13px;margin:0 0 14px">Добро пожаловать, тестовый! Вы вошли в систему автоматически.</p>
+        <button class="btn p blk">Перейти к карточкам →</button>
+      </div>
+      <div class="toasts"><div class="toast ok">Добро пожаловать, тестовый! Вы вошли в систему.<span class="x">×</span></div></div>
+    </div>
+  </div>
+  <div class="frame-caption"><b>Состояние успеха</b> и всплывающее сообщение с крестиком (автозакрытие 4 с).</div>
+</div>
+
+</div></body></html>

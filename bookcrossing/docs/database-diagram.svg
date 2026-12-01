@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="one" markerWidth="14" markerHeight="14" refX="12" refY="6" orient="auto">
+      <text x="1" y="10" font-size="12" font-weight="bold" fill="#1c1917">1</text>
+    </marker>
+    <marker id="many" markerWidth="16" markerHeight="14" refX="13" refY="7" orient="auto">
+      <path d="M0,7 L8,1 M0,7 L8,7 M0,7 L8,13" stroke="#1c1917" stroke-width="1.4" fill="none"/>
+      <text x="9" y="11" font-size="12" font-weight="bold" fill="#1c1917">N</text>
+    </marker>
+    <style>
+      .tbl{fill:#ffffff;stroke:#1c1917;stroke-width:1.5;rx:10}
+      .head{fill:#1c1917}
+      .htext{fill:#ffffff;font-size:15px;font-weight:800}
+      .row{font-size:13px;fill:#1c1917}
+      .pk{font-weight:800;fill:#1d4ed8}
+      .fk{font-weight:800;fill:#92400e}
+      .un{fill:#166534;font-weight:800}
+      .ty{fill:#57534e}
+      .rel{stroke:#57534e;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+
+  <rect width="1500" height="980" fill="#f6f5f2"/>
+  <text x="30" y="42" font-size="24" font-weight="800" fill="#1c1917">Диаграмма базы данных — Портал «Буккроссинг»</text>
+  <text x="30" y="66" font-size="14" fill="#57534e">7 таблиц, 3-я нормальная форма: справочники (тип, статус, переплёт, состояние) не дублируют данные в карточках; журнал событий отделён.</text>
+
+  <!-- ============ users ============ -->
+  <g transform="translate(40,110)">
+    <rect width="330" height="285" rx="10" class="tbl"/>
+    <rect width="330" height="34" rx="10" class="head"/><rect y="20" width="330" height="14" class="head"/>
+    <text x="14" y="23" class="htext">users — пользователи</text>
+    <text x="14" y="58" class="row"><tspan class="pk">id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — PK</tspan></text>
+    <text x="14" y="80" class="row"><tspan>login</tspan><tspan class="ty"> TEXT</tspan><tspan> — UNIQUE (без учёта регистра)</tspan></text>
+    <text x="14" y="102" class="row"><tspan>password_hash</tspan><tspan class="ty"> TEXT</tspan><tspan> — только хэш</tspan></text>
+    <text x="14" y="124" class="row"><tspan>salt</tspan><tspan class="ty"> TEXT</tspan></text>
+    <text x="14" y="146" class="row"><tspan>fio</tspan><tspan class="ty"> TEXT</tspan><tspan> — 3 слова кириллицей</tspan></text>
+    <text x="14" y="168" class="row"><tspan>phone</tspan><tspan class="ty"> TEXT</tspan><tspan> — CHECK: +7(XXX)-XXX-XX-XX</tspan></text>
+    <text x="14" y="190" class="row"><tspan>email</tspan><tspan class="ty"> TEXT</tspan></text>
+    <text x="14" y="212" class="row"><tspan>created_at</tspan><tspan class="ty"> TEXT (ISO)</tspan></text>
+    <text x="14" y="242" class="row" font-weight="700" fill="#166534">NOT NULL: login, password_hash, salt,</text>
+    <text x="14" y="260" class="row" font-weight="700" fill="#166534">fio, phone, email, created_at</text>
+  </g>
+
+  <!-- ============ cards ============ -->
+  <g transform="translate(560,90)">
+    <rect width="380" height="430" rx="10" class="tbl"/>
+    <rect width="380" height="34" rx="10" class="head"/><rect y="20" width="380" height="14" class="head"/>
+    <text x="14" y="23" class="htext">cards — карточки книг</text>
+    <text x="14" y="58" class="row"><tspan class="pk">id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — PK</tspan></text>
+    <text x="14" y="80" class="row"><tspan class="fk">user_id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — FK → users.id</tspan></text>
+    <text x="14" y="102" class="row"><tspan>author</tspan><tspan class="ty"> TEXT</tspan><tspan> — NOT NULL</tspan></text>
+    <text x="14" y="124" class="row"><tspan>title</tspan><tspan class="ty"> TEXT</tspan><tspan> — NOT NULL</tspan></text>
+    <text x="14" y="146" class="row"><tspan class="fk">type_id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — FK → ref_card_types.id</tspan></text>
+    <text x="14" y="168" class="row"><tspan class="fk">status_id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — FK → ref_card_statuses.id</tspan></text>
+    <text x="14" y="190" class="row"><tspan class="fk">binding_id</tspan><tspan class="ty"> INTEGER NULL</tspan><tspan> — FK → ref_bindings.id</tspan></text>
+    <text x="14" y="212" class="row"><tspan class="fk">condition_id</tspan><tspan class="ty"> INTEGER NULL</tspan><tspan> — FK → ref_book_conditions.id</tspan></text>
+    <text x="14" y="234" class="row"><tspan>publisher</tspan><tspan class="ty"> TEXT NULL</tspan></text>
+    <text x="14" y="256" class="row"><tspan>year</tspan><tspan class="ty"> INTEGER NULL</tspan><tspan> — CHECK (1450…2100)</tspan></text>
+    <text x="14" y="278" class="row"><tspan>created_at</tspan><tspan class="ty"> TEXT</tspan></text>
+    <text x="14" y="300" class="row"><tspan>published_at</tspan><tspan class="ty"> TEXT NULL</tspan></text>
+    <text x="14" y="322" class="row"><tspan>reject_reason</tspan><tspan class="ty"> TEXT NULL</tspan></text>
+    <text x="14" y="344" class="row"><tspan>reject_date</tspan><tspan class="ty"> TEXT NULL</tspan></text>
+    <text x="14" y="366" class="row"><tspan>prev_status</tspan><tspan class="ty"> TEXT NULL</tspan><tspan> — для возврата из архива</tspan></text>
+    <text x="14" y="396" class="row" font-weight="700" fill="#92400e">NOT NULL: user_id, author, title, type_id,</text>
+    <text x="14" y="414" class="row" font-weight="700" fill="#92400e">status_id, created_at</text>
+  </g>
+
+  <!-- ============ справочники ============ -->
+  <g transform="translate(1120,90)">
+    <rect width="330" height="90" rx="10" class="tbl"/>
+    <rect width="330" height="34" rx="10" class="head"/><rect y="20" width="330" height="14" class="head"/>
+    <text x="14" y="23" class="htext">ref_card_types — типы карточек</text>
+    <text x="14" y="58" class="row"><tspan class="pk">id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — PK</tspan></text>
+    <text x="14" y="78" class="row"><tspan>code</tspan><tspan class="ty"> TEXT</tspan><tspan> — UNIQUE: share / want</tspan></text>
+  </g>
+  <g transform="translate(1120,205)">
+    <rect width="330" height="90" rx="10" class="tbl"/>
+    <rect width="330" height="34" rx="10" class="head"/><rect y="20" width="330" height="14" class="head"/>
+    <text x="14" y="23" class="htext">ref_card_statuses — статусы</text>
+    <text x="14" y="58" class="row"><tspan class="pk">id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — PK</tspan></text>
+    <text x="14" y="78" class="row"><tspan>code</tspan><tspan class="ty"> TEXT</tspan><tspan> — UNIQUE: new/active/rejected/archived</tspan></text>
+  </g>
+  <g transform="translate(1120,320)">
+    <rect width="330" height="76" rx="10" class="tbl"/>
+    <rect width="330" height="34" rx="10" class="head"/><rect y="20" width="330" height="14" class="head"/>
+    <text x="14" y="23" class="htext">ref_bindings — переплёты</text>
+    <text x="14" y="58" class="row"><tspan class="pk">id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — PK · name UNIQUE (твёрдый/мягкий)</tspan></text>
+  </g>
+  <g transform="translate(1120,420)">
+    <rect width="330" height="90" rx="10" class="tbl"/>
+    <rect width="330" height="34" rx="10" class="head"/><rect y="20" width="330" height="14" class="head"/>
+    <text x="14" y="23" class="htext">ref_book_conditions — состояния</text>
+    <text x="14" y="58" class="row"><tspan class="pk">id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — PK</tspan></text>
+    <text x="14" y="78" class="row"><tspan>name</tspan><tspan class="ty"> TEXT</tspan><tspan> — UNIQUE, 5 значений справочника</tspan></text>
+  </g>
+
+  <!-- ============ card_events ============ -->
+  <g transform="translate(560,580)">
+    <rect width="380" height="220" rx="10" class="tbl"/>
+    <rect width="380" height="34" rx="10" class="head"/><rect y="20" width="380" height="14" class="head"/>
+    <text x="14" y="23" class="htext">card_events — журнал событий карточки</text>
+    <text x="14" y="58" class="row"><tspan class="pk">id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — PK</tspan></text>
+    <text x="14" y="80" class="row"><tspan class="fk">card_id</tspan><tspan class="ty"> INTEGER</tspan><tspan> — FK → cards.id</tspan></text>
+    <text x="14" y="102" class="row"><tspan>event_type</tspan><tspan class="ty"> TEXT</tspan><tspan> — created/published/rejected/archived/restored</tspan></text>
+    <text x="14" y="124" class="row"><tspan>reason</tspan><tspan class="ty"> TEXT NULL</tspan><tspan> — причина (для rejected)</tspan></text>
+    <text x="14" y="146" class="row"><tspan>actor</tspan><tspan class="ty"> TEXT</tspan><tspan> — кто выполнил (логин)</tspan></text>
+    <text x="14" y="168" class="row"><tspan>created_at</tspan><tspan class="ty"> TEXT</tspan><tspan> — дата и время события</tspan></text>
+    <text x="14" y="196" class="row" font-weight="700" fill="#166534">NOT NULL: card_id, event_type, actor, created_at</text>
+  </g>
+
+  <!-- ============ связи ============ -->
+  <path class="rel" d="M370,240 C470,240 470,180 560,180" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text x="445" y="228" font-size="12" fill="#57534e">1 : N (владелец карточки)</text>
+
+  <path class="rel" d="M940,135 L1120,135" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text x="995" y="128" font-size="12" fill="#57534e">N : 1 (тип)</text>
+  <path class="rel" d="M940,240 C1030,240 1030,250 1120,250" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text x="1000" y="233" font-size="12" fill="#57534e">N : 1 (статус)</text>
+  <path class="rel" d="M940,280 C1030,280 1030,358 1120,358" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text x="1000" y="300" font-size="12" fill="#57534e">N : 1 (переплёт, NULL)</text>
+  <path class="rel" d="M940,302 C1030,302 1030,465 1120,465" marker-start="url(#many)" marker-end="url(#one)"/>
+  <text x="1000" y="330" font-size="12" fill="#57534e">N : 1 (состояние, NULL)</text>
+
+  <path class="rel" d="M750,520 C750,555 750,555 750,580" marker-start="url(#one)" marker-end="url(#many)"/>
+  <text x="760" y="556" font-size="12" fill="#57534e">1 : N (история карточки)</text>
+
+  <!-- ============ легенда ============ -->
+  <g transform="translate(40,470)">
+    <rect width="440" height="330" rx="10" fill="#fffbe6" stroke="#e7c66b"/>
+    <text x="16" y="30" font-size="15" font-weight="800" fill="#1c1917">Обозначения и ограничения целостности</text>
+    <text x="16" y="58" class="row"><tspan class="pk">PK</tspan><tspan> — первичный ключ</tspan></text>
+    <text x="16" y="80" class="row"><tspan class="fk">FK</tspan><tspan> — внешний ключ (ссылочная целостность)</tspan></text>
+    <text x="16" y="102" class="row"><tspan class="un">UNIQUE</tspan><tspan> — уникальность (логин — без учёта регистра)</tspan></text>
+    <text x="16" y="128" class="row">CHECK: year BETWEEN 1450 AND 2100; phone = +7(XXX)-XXX-XX-XX</text>
+    <text x="16" y="150" class="row">CHECK: type IN (share, want); status IN (new, active, rejected, archived)</text>
+    <text x="16" y="176" class="row">Пароли хранятся только в виде SHA-256(salt + password) — обратного</text>
+    <text x="16" y="196" class="row">восстановления нет; сравнение — по пересчитанному хэшу.</text>
+    <text x="16" y="222" class="row">Все запросы выполняются «сервером» с проверкой прав:</text>
+    <text x="16" y="242" class="row">пользователь не может изменить или удалить чужую карточку,</text>
+    <text x="16" y="262" class="row">публикация/отклонение — только роль admin.</text>
+    <text x="16" y="292" class="row" font-weight="700">Статусы карточки: На рассмотрении → Активная / Отклонена;</text>
+    <text x="16" y="312" class="row" font-weight="700">Архив — мягкое удаление владельцем или возврат к рассмотрению.</text>
+  </g>
+</svg>

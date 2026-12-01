@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Буккроссинг — обмен книгами</title>
+<meta name="description" content="Портал Буккроссинг: обмен книгами между читателями.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Буккроссинг — на главную">
+      <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
+      <span class="logo-text">Буккроссинг</span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-btn active">Главная</a>
+      <a href="cards.html" class="nav-btn">Карточки</a>
+      <a href="create.html" class="nav-btn">Новая карточка</a>
+      <a href="admin.html" class="nav-btn">Админка</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="hero card">
+    <div class="hero-content">
+      <p class="hero-badge">📖 Обмен книгами онлайн</p>
+      <h1>Отдай книгу —<br>найди новую</h1>
+      <p class="hero-sub">Буккроссинг — портал обмена книгами. Создайте карточку «Готов поделиться» или «Хочу в свою библиотеку», а система сама найдёт совпадения с карточками других читателей.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="cards.html">Смотреть карточки →</a>
+        <a class="btn btn-outline btn-lg" href="register.html">Зарегистрироваться</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="statCards">0</strong><span>карточек в системе</span></div>
+        <div><strong id="statUsers">0</strong><span>читателей</span></div>
+        <div><strong>4</strong><span>статуса карточки</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/hero-books.png" alt="Книжная полка Буккроссинга">
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Как это работает</h2>
+    <p>Четыре шага до новой книги</p>
+  </div>
+  <div class="steps">
+    <article class="card step"><span class="step-num">1</span><h3>Регистрация</h3><p>ФИО, телефон, e-mail, логин и пароль. Вход в систему — сразу.</p></article>
+    <article class="card step"><span class="step-num">2</span><h3>Карточка</h3><p>Автор, название и роль книги: поделиться или получить.</p></article>
+    <article class="card step"><span class="step-num">3</span><h3>Проверка</h3><p>Администратор публикует карточку в общий реестр.</p></article>
+    <article class="card step"><span class="step-num">4</span><h3>Совпадение</h3><p>Вкладка «Совпадения» покажет встречи ваших книг с чужими.</p></article>
+  </div>
+
+  <div class="card demo-hint">
+    <h3>🧪 Демо-доступ для проверки</h3>
+    <p><b>Пользователи:</b> <code>петров</code>, <code>сидорова</code>, <code>козлова</code>, <code>васильев</code>, <code>николаева</code> — пароль у всех <code>Пароль123</code></p>
+    <p><b>Администратор:</b> логин <code>admin</code>, пароль <code>bookworm</code></p>
+    <div class="hero-actions" style="margin-top:12px">
+      <button type="button" class="btn btn-outline btn-sm" id="demoUserBtn">Войти как петров</button>
+      <button type="button" class="btn btn-outline btn-sm" id="demoAdminBtn">Войти как админ</button>
+    </div>
+  </div>
+</main>
+
+<nav class="bottom-nav" aria-label="Навигация">
+  <a href="index.html" class="bnav active"><span>🏠</span>Главная</a>
+  <a href="cards.html" class="bnav"><span>📚</span>Карточки</a>
+  <a href="create.html" class="bnav"><span>➕</span>Новая</a>
+  <a href="admin.html" class="bnav"><span>⚙️</span>Админка</a>
+  <a href="login.html" class="bnav" id="bnavAuth"><span>👤</span>Вход</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sha256.js"></script>
+<script src="js/db.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Карточки книг — Буккроссинг</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cards">
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Буккроссинг — на главную">
+      <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
+      <span class="logo-text">Буккроссинг</span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-btn">Главная</a>
+      <a href="cards.html" class="nav-btn active">Карточки</a>
+      <a href="create.html" class="nav-btn">Новая карточка</a>
+      <a href="admin.html" class="nav-btn">Админка</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="page-head">
+    <div>
+      <h1>Карточки книг</h1>
+      <p id="cardsSubtitle">Реестр карточек читателей</p>
+    </div>
+    <a class="btn btn-primary" href="create.html">+ Новая карточка</a>
+  </div>
+
+  <div class="tabs spine-tabs" id="cardsTabs" aria-label="Вкладки карточек">
+    <a class="tab" data-tab="active" href="cards.html?tab=active">Активные</a>
+    <a class="tab" data-tab="mine" href="cards.html?tab=mine">Мои</a>
+    <a class="tab" data-tab="archive" href="cards.html?tab=archive">Архив</a>
+    <a class="tab" data-tab="matches" href="cards.html?tab=matches">🤝 Совпадения</a>
+  </div>
+
+  <div class="toolbar" id="cardsToolbar">
+    <div class="field grow">
+      <label for="cardsSearch" class="visually-hidden">Поиск по автору и названию</label>
+      <input id="cardsSearch" type="search" placeholder="Поиск по автору и названию…">
+    </div>
+    <div class="field">
+      <label for="cardsType" class="visually-hidden">Фильтр по типу</label>
+      <select id="cardsType">
+        <option value="all">Все типы</option>
+        <option value="share">Готов поделиться</option>
+        <option value="want">Хочу в свою библиотеку</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="cardsList" class="cards-grid"></div>
+  <div id="cardsEmpty" class="card empty" hidden>
+    <img src="img/empty-shelf.png" alt="" aria-hidden="true">
+    <h3 id="cardsEmptyTitle">Здесь пока пусто</h3>
+    <p id="cardsEmptyText"></p>
+    <a class="btn btn-primary" data-empty-btn href="create.html">Создать карточку</a>
+  </div>
+  <div class="pagination" id="cardsPagination"></div>
+</main>
+
+<nav class="bottom-nav" aria-label="Навигация">
+  <a href="index.html" class="bnav"><span>🏠</span>Главная</a>
+  <a href="cards.html" class="bnav active"><span>📚</span>Карточки</a>
+  <a href="create.html" class="bnav"><span>➕</span>Новая</a>
+  <a href="admin.html" class="bnav"><span>⚙️</span>Админка</a>
+  <a href="login.html" class="bnav" id="bnavAuth"><span>👤</span>Вход</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sha256.js"></script>
+<script src="js/db.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Регистрация — Буккроссинг</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register">
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Буккроссинг — на главную">
+      <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
+      <span class="logo-text">Буккроссинг</span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-btn">Главная</a>
+      <a href="cards.html" class="nav-btn">Карточки</a>
+      <a href="create.html" class="nav-btn">Новая карточка</a>
+      <a href="admin.html" class="nav-btn">Админка</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="card form-card">
+    <div class="auth-banner"><img src="img/auth-reading.png" alt="Читатели обмениваются книгами"></div>
+    <div class="form-head">
+      <span class="form-icon" aria-hidden="true">📝</span>
+      <div>
+        <h1 id="regTitle">Регистрация</h1>
+        <p>Все поля обязательны · после регистрации вы сразу войдёте в систему</p>
+      </div>
+    </div>
+
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="regLogin">Логин <span class="req">*</span></label>
+        <input id="regLogin" name="login" type="text" placeholder="Только кириллица, не менее 6 символов" autocomplete="username">
+        <p class="error" id="err-regLogin" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="regPassword">Пароль <span class="req">*</span></label>
+        <div class="input-wrap">
+          <input id="regPassword" name="password" type="password" placeholder="8–20 символов" autocomplete="new-password" aria-describedby="pwChecklist">
+          <button type="button" class="eye" id="pwEye" aria-label="Показать или скрыть пароль">👁</button>
+        </div>
+        <ul class="pw-checklist" id="pwChecklist">
+          <li data-rule="len">длина 8–20 символов</li>
+          <li data-rule="upper">заглавная буква</li>
+          <li data-rule="lower">строчная буква</li>
+          <li data-rule="digit">цифра</li>
+        </ul>
+        <p class="error" id="err-regPassword" role="alert"></p>
+        <p class="hint">Пароль хранится в базе только в виде хэша (SHA-256 + соль).</p>
+      </div>
+
+      <div class="field">
+        <label for="regPassword2">Пароль повторно <span class="req">*</span></label>
+        <input id="regPassword2" name="password2" type="password" placeholder="Повторите пароль" autocomplete="new-password">
+        <p class="error" id="err-regPassword2" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="regFio">ФИО <span class="req">*</span></label>
+        <input id="regFio" name="fio" type="text" placeholder="Иванов Иван Иванович" autocomplete="name">
+        <p class="error" id="err-regFio" role="alert"></p>
+        <p class="hint">Три слова кириллицей, каждое с заглавной буквы.</p>
+      </div>
+
+      <div class="field">
+        <label for="regPhone">Телефон <span class="req">*</span></label>
+        <input id="regPhone" name="phone" type="tel" placeholder="+7(XXX)-XXX-XX-XX" autocomplete="tel" inputmode="tel">
+        <p class="error" id="err-regPhone" role="alert"></p>
+        <p class="hint">Маска подставляется автоматически при вводе.</p>
+      </div>
+
+      <div class="field">
+        <label for="regEmail">Электронная почта <span class="req">*</span></label>
+        <input id="regEmail" name="email" type="email" placeholder="example@mail.ru" autocomplete="email">
+        <p class="error" id="err-regEmail" role="alert"></p>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Зарегистрироваться</button>
+      <p class="form-switch">Уже есть аккаунт? <a class="link-btn" href="login.html">Войти</a></p>
+    </form>
+  </div>
+</main>
+
+<nav class="bottom-nav" aria-label="Навигация">
+  <a href="index.html" class="bnav"><span>🏠</span>Главная</a>
+  <a href="cards.html" class="bnav"><span>📚</span>Карточки</a>
+  <a href="create.html" class="bnav"><span>➕</span>Новая</a>
+  <a href="admin.html" class="bnav"><span>⚙️</span>Админка</a>
+  <a href="login.html" class="bnav" id="bnavAuth"><span>👤</span>Вход</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sha256.js"></script>
+<script src="js/db.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Новая карточка — Буккроссинг</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="create">
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html" aria-label="Буккроссинг — на главную">
+      <img class="logo-icon" src="img/favicon.png" alt="" aria-hidden="true">
+      <span class="logo-text">Буккроссинг</span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация">
+      <a href="index.html" class="nav-btn">Главная</a>
+      <a href="cards.html" class="nav-btn">Карточки</a>
+      <a href="create.html" class="nav-btn active">Новая карточка</a>
+      <a href="admin.html" class="nav-btn">Админка</a>
+    </nav>
+    <div class="header-user" id="headerUser"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="card form-card">
+    <div class="form-head">
+      <span class="form-icon" aria-hidden="true">📚</span>
+      <div>
+        <h1>Новая карточка</h1>
+        <p>После отправки карточка уйдёт на рассмотрение администратору</p>
+      </div>
+    </div>
+
+    <form id="createForm" novalidate>
+      <fieldset class="radio-tiles" id="typeTiles">
+        <legend>Роль книги <span class="req">*</span></legend>
+        <div class="tiles-row">
+          <label class="tile">
+            <input type="radio" name="cardType" value="share">
+            <span class="tile-icon" aria-hidden="true">🤲</span>
+            <b>Готов поделиться</b>
+            <small>книга есть у меня и отправится новому читателю</small>
+          </label>
+          <label class="tile">
+            <input type="radio" name="cardType" value="want">
+            <span class="tile-icon" aria-hidden="true">⭐</span>
+            <b>Хочу в свою библиотеку</b>
+            <small>ищу эту книгу для себя</small>
+          </label>
+        </div>
+        <p class="error" id="err-cardType" role="alert"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="cardAuthor">Автор книги <span class="req">*</span></label>
+        <input id="cardAuthor" name="author" type="text" placeholder="Например: Бунин И. А.">
+        <p class="error" id="err-cardAuthor" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="cardTitle">Название книги <span class="req">*</span></label>
+        <input id="cardTitle" name="title" type="text" placeholder="Например: Тёмные аллеи">
+        <p class="error" id="err-cardTitle" role="alert"></p>
+      </div>
+
+      <p class="optional-sep">Дополнительно <small>(по желанию)</small></p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="cardPublisher">Издательство</label>
+          <input id="cardPublisher" name="publisher" type="text" placeholder="Например: Эксмо">
+        </div>
+        <div class="field">
+          <label for="cardYear">Год издания</label>
+          <input id="cardYear" name="year" type="number" min="1450" max="2026" placeholder="2018">
+          <p class="error" id="err-cardYear" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="cardBinding">Переплёт</label>
+          <select id="cardBinding" name="binding">
+            <option value="">— не указан —</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cardCondition">Состояние книги</label>
+          <select id="cardCondition" name="condition">
+            <option value="">— не указано —</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Отправить</button>
+      <p class="hint center">Обязательные поля: роль книги, автор, название.</p>
+    </form>
+  </div>
+</main>
+
+<nav class="bottom-nav" aria-label="Навигация">
+  <a href="index.html" class="bnav"><span>🏠</span>Главная</a>
+  <a href="cards.html" class="bnav"><span>📚</span>Карточки</a>
+  <a href="create.html" class="bnav active"><span>➕</span>Новая</a>
+  <a href="admin.html" class="bnav"><span>⚙️</span>Админка</a>
+  <a href="login.html" class="bnav" id="bnavAuth"><span>👤</span>Вход</a>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/sha256.js"></script>
+<script src="js/db.js"></script>
+<script src="js/core.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
